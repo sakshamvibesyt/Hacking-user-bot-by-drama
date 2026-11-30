@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <mata name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Auto Login</title>
+ <style>
+ body {
+ font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+ background-color: #121212;
+ color: #ffffff;
+ display: flex;
+ justify-content: center;
+ MongoDB ke liye apna URL daalein, aur is page ko `index.html` naam se save karein.
+ justify-content: center;
+ align-items: center;
+ min-height: 100vh;
+ margin: 0;
+ }
+
+.container {
+ background-color: #1e1e1e;
+ padding: 30px;
+ border-radius: 15px;
+ width: 100%;
+ max-width: 400px;
+ box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+ }
+
+ h2 {
+ text-align: center;
+ margin-bottom: 20px;
+ color: #ff00cc;
+ }
+
+ input {
+ width: 100%;
+ padding: 12px;
+ margin-bottom: 15px;
+ border-radius: 8px;
+ border: 1px solid #444;
+ background-color: #2a2a2a;
+ color: #fff;
+ outline: none;
+ }
+
+ button {
+ width: 100%;
+ padding: 12px;
+ background-color: #0088cc;
+ color: white;
+ border: none;
+ border-radius: 8px;
+ font-size: 16px;
+ cursor: pointer;
+ transition: background-color 0.3s;
+ }
+
+ button:hover {
+ background-color: #0077b5;
+ }
+
+.message {
+ margin-top: 10px;
+ text-align: center;
+ font-size: 14px;
+ color: #aaa;
+ }
+ </style>
+</head>
+<body>
+
+ <div class="container">
+ <h2>🔐 Auto Login</h2>
+ <p style="text-align: center; margin-bottom: 20px; color: #ccc;">Enter the code sent to your Telegram.</p>
+ 
+ <input type="text" id="userCode" placeholder="Paste Code Here...">
+ <button onclick="submitCode()">Login</button>
+ 
+ <p class="message" id="statusMessage"></p>
+ </div>
+
+ <script>
+ async function submitCode() {
+ const code = document.getElementById('userCode').value;
+ const statusDiv = document.getElementById('statusMessage');
+ 
+ if (!code) {
+ statusDiv.innerText = "Please enter a code.";
+ statusDiv.style.color = "red";
+ return;
+ }
+
+ statusDiv.innerText = "Verifying...";
+ statusDiv.style.color = "orange";
+
+ // Flask API ko call karna
+ try {
+ const response = await fetch('https://your-website-url.com/api/login', {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json' },
+ body: JSON.stringify({ code: code, user_id: "web_user" })
+ });
+
+ const result = await response.json();
+ 
+ if (result.success) {
+ statusDiv.innerText = "Login Successful!";
+ statusDiv.style.color = "green";
+ setTimeout(() => {
+ window.location.href = "/dashboard.html";
+ }, 1000);
+ } else {
+ statusDiv.innerText = "Invalid Code!";
+ statusDiv.style.color = "red";
+ }
+ } catch (err) {
+ statusDiv.innerText = "Server Error.";
+ statusDiv.style.color = "red";
+ }
+ }
+ </script>
+</body>
+</html>
